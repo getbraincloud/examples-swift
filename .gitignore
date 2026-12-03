@@ -10,3 +10,9 @@ Build/
 **/artifacts/
 
 Package.resolved
+/Basic Example/braincloud.cfg
+/Basic Example/braincloud_tuning.c
+/bcchat/braincloud.cfg
+/bcchat/braincloud_tuning.c
+/brainCloudSwiftUI/braincloud.cfg
+/brainCloudSwiftUI/braincloud_tuning.c

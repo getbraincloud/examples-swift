@@ -18,13 +18,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
         AppDelegate._bc.getBCClient().enableLogging(true)
-        AppDelegate._bc.initialize(Bundle.main.infoDictionary?["serverUrl"] as? String,
-                                   secretKey: Bundle.main.infoDictionary?["secretKey"] as? String,
-                                   appId: Bundle.main.infoDictionary?["appId"] as? String,
-                                   appVersion: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
-                                   companyName: Bundle.main.infoDictionary?["companyName"] as? String,
-                                   appName: Bundle.main.infoDictionary?["appName"] as? String)
-        
+        guard AppDelegate._bc.initialize() else {
+            NSLog("brainCloud initialization failed. Check braincloud.cfg and the compiled tuning.")
+            return false
+        }
+
 //        //apple signIn
 //        let appleIDProvider = ASAuthorizationAppleIDProvider()
 //        appleIDProvider.getCredentialState(forUserID: KeychainItem.currentUserIdentifier) { (credentialState, error) in

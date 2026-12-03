@@ -21,15 +21,5 @@
 			</array>
 		</dict>
 	</dict>
-	<key>appId</key>
-	<string>$(appId)</string>
-	<key>appName</key>
-	<string>bcchat</string>
-	<key>companyName</key>
-	<string>bitheads</string>
-	<key>secretKey</key>
-	<string>$(secretKey)</string>
-	<key>serverUrl</key>
-	<string>$(serverUrl)</string>
 </dict>
 </plist>
