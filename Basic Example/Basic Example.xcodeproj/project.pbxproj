@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		114E13FCF194B8818E78B721 /* Pods_Basic_ExampleUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B498783EAA7A1B87944EE04 /* Pods_Basic_ExampleUITests.framework */; };
 		6F644636569771E1F51B5660 /* Pods_Basic_ExampleTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F941EDFF451490AAA44CE715 /* Pods_Basic_ExampleTests.framework */; };
+		860792D8B90048399C01FEF7 /* BrainCloudExampleTuning.c in Sources */ = {isa = PBXBuildFile; fileRef = DB4DBE9556E0DF2810A29292 /* BrainCloudExampleTuning.c */; settings = {COMPILER_FLAGS = "-I\"$(SRCROOT)\""; }; };
 		B05689F2377A9267756B16E4 /* Pods_Basic_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5B1FB5D5410DE8693ADBD1D3 /* Pods_Basic_Example.framework */; };
 		C9240870212366910027A2F4 /* MainScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = C924086F212366910027A2F4 /* MainScene.swift */; };
 		C98C6AF0212C9F110015C727 /* ForgotScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = C98C6AEF212C9F110015C727 /* ForgotScene.swift */; };
@@ -58,6 +59,7 @@
 		C9B20091212338CE0096EF29 /* Basic ExampleUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Basic ExampleUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C9B20095212338CE0096EF29 /* Basic_ExampleUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Basic_ExampleUITests.swift; sourceTree = "<group>"; };
 		C9B20097212338CE0096EF29 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DB4DBE9556E0DF2810A29292 /* BrainCloudExampleTuning.c */ = {isa = PBXFileReference; includeInIndex = 1; name = BrainCloudExampleTuning.c; path = ../BrainCloudExampleTuning.c; sourceTree = "<group>"; };
 		DB8BA9F8DAC0AD894206AEEB /* Pods-Basic Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Basic Example.debug.xcconfig"; path = "Target Support Files/Pods-Basic Example/Pods-Basic Example.debug.xcconfig"; sourceTree = "<group>"; };
 		DBE1B0C44AFABABCB3AB777B /* Pods-Basic ExampleTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Basic ExampleTests.release.xcconfig"; path = "Target Support Files/Pods-Basic ExampleTests/Pods-Basic ExampleTests.release.xcconfig"; sourceTree = "<group>"; };
 		F941EDFF451490AAA44CE715 /* Pods_Basic_ExampleTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Basic_ExampleTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -114,6 +116,7 @@
 				C9B20073212338CE0096EF29 /* Products */,
 				B9490B0D8DC007E97F44C785 /* Pods */,
 				DCD7114B39FD81CDC8672F7A /* Frameworks */,
+				DB4DBE9556E0DF2810A29292 /* BrainCloudExampleTuning.c */,
 			);
 			sourceTree = "<group>";
 		};
@@ -182,6 +185,7 @@
 				C9B2006F212338CE0096EF29 /* Frameworks */,
 				C9B20070212338CE0096EF29 /* Resources */,
 				BE86CCF5A2F4C2C18E686155 /* [CP] Embed Pods Frameworks */,
+				0F916AEEF918489F4E464359 /* Bundle brainCloud Configuration */,
 			);
 			buildRules = (
 			);
@@ -308,6 +312,25 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
+		0F916AEEF918489F4E464359 /* Bundle brainCloud Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle brainCloud Configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nconfig=\"$SRCROOT/braincloud.cfg\"\ntuning=\"$SRCROOT/braincloud_tuning.c\"\ndestination=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/braincloud.cfg\"\nif [ -f \"$config\" ] && [ -f \"$tuning\" ]; then\n  install -m 644 \"$config\" \"$destination\"\nelif [ -e \"$config\" ] || [ -e \"$tuning\" ]; then\n  echo \"error: brainCloud setup must generate braincloud.cfg and braincloud_tuning.c together.\"\n  exit 1\nelse\n  rm -f \"$destination\"\nfi\n";
+		};
 		A9DF00580B2C06568D4582AE /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -402,6 +425,7 @@
 				C9B20078212338CE0096EF29 /* LoginScene.swift in Sources */,
 				C9B20076212338CE0096EF29 /* AppDelegate.swift in Sources */,
 				C98C6AF0212C9F110015C727 /* ForgotScene.swift in Sources */,
+				860792D8B90048399C01FEF7 /* BrainCloudExampleTuning.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -499,7 +523,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -553,7 +577,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -573,7 +597,7 @@
 				DEVELOPMENT_TEAM = 3HU3N8Z2U7;
 				INFOPLIST_FILE = "Basic Example/Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -601,7 +625,7 @@
 				DEVELOPMENT_TEAM = 3HU3N8Z2U7;
 				INFOPLIST_FILE = "Basic Example/Info.plist";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -627,7 +651,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 3HU3N8Z2U7;
 				INFOPLIST_FILE = "Basic ExampleTests/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -650,7 +674,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 3HU3N8Z2U7;
 				INFOPLIST_FILE = "Basic ExampleTests/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -672,7 +696,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 3HU3N8Z2U7;
 				INFOPLIST_FILE = "Basic ExampleUITests/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -694,7 +718,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 3HU3N8Z2U7;
 				INFOPLIST_FILE = "Basic ExampleUITests/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

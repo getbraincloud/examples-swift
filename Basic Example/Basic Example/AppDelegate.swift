@@ -20,60 +20,17 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
     static var forgetUser: Bool = false;
     static var pushToken: String?;
     static var appVersion: String = "";
-    static var appId: String = "";
     
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         
-        /*
-         BRAINCLOUD_INFO
-         
-         // We need to create the brainCloud Wrapper
-         AppDelegate._bc = BrainCloudWrapper()
-         
-         // Let's enable debug logging to the console, to help with testing
-         AppDelegate._bc.getBCClient().enableLogging(true)
-         
-         // Now let's pair this brainCloud Client with our app on the brainCloud dashboard
-         
-         // We need to change YOUR_SECRET and YOUR_APPID to match what is on the brainCloud dashboard.
-         // See the readme for more info: https://github.com/getbraincloud/braincloud-objc/blob/master/README.md
-         
-         AppDelegate._bc.initialize("https://api.braincloudservers.com/dispatcherv2",
-         secretKey: YOUR_SECRET,
-         gameId: YOUR_APPID,
-         gameVersion: "1.0.0",
-         companyName: YOUR_COMPANY,
-         gameName: YOUR_GAME_NAME)
-         */
-        
         AppDelegate._bc = BrainCloudWrapper()
-        
         AppDelegate._bc.getBCClient().enableLogging(true)
-        
-        // read YOUR_SECRET and YOUR_APPID from info.plist
-        var config: [String: Any]?
-                
-        if let infoPlistPath = Bundle.main.url(forResource: "Info", withExtension: "plist") {
-            do {
-                let infoPlistData = try Data(contentsOf: infoPlistPath)
-                
-                if let dict = try PropertyListSerialization.propertyList(from: infoPlistData, options: [], format: nil) as? [String: Any] {
-                    config = dict
-                }
-            } catch {
-                print(error)
-            }
-        }
-        AppDelegate.appId = config?["BCAppId"] as? String ?? ""
         AppDelegate.appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
-        AppDelegate._bc.initialize(config?["BCServerUrl"] as? String,
-                                   secretKey: config?["BCSecretKey"] as? String, // Replace the Secret and
-                                   appId: AppDelegate.appId, // AppId with the one on the dashboard
-                                   appVersion: AppDelegate.appVersion,
-                                   companyName: "bitheads",
-                                   appName: "BasicExample")
-        
-        
+        guard AppDelegate._bc.initialize() else {
+            NSLog("brainCloud initialization failed. Check braincloud.cfg and the compiled tuning.")
+            return false
+        }
+
 //        let center = UNUserNotificationCenter.current()
 //        center.requestAuthorization(options:[.badge, .alert, .sound]) { (granted, error) in
 //            // Enable or disable features based on authorization.
