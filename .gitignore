@@ -10,3 +10,6 @@ Build/
 **/artifacts/
 
 Package.resolved
+
+/bcchat/braincloud.cfg
+/bcchat/braincloud_tuning.c
