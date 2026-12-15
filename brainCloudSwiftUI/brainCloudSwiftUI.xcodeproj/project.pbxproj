@@ -12,6 +12,7 @@
 		80C4E76626D87A54000E0B71 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80C4E76526D87A54000E0B71 /* ContentView.swift */; };
 		80C4E76826D87A55000E0B71 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 80C4E76726D87A55000E0B71 /* Assets.xcassets */; };
 		80C4E76B26D87A55000E0B71 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 80C4E76A26D87A55000E0B71 /* Preview Assets.xcassets */; };
+		834604C87E0024ECC2932F1C /* BrainCloudExampleTuning.c in Sources */ = {isa = PBXBuildFile; fileRef = CFFC998E10C8AE1AD7FBC33C /* BrainCloudExampleTuning.c */; settings = {COMPILER_FLAGS = "-I\"$(SRCROOT)\""; }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +24,7 @@
 		80C4E76A26D87A55000E0B71 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		80C4E76C26D87A55000E0B71 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A8F618DD106313A81A152F41 /* Pods_brainCloudSwiftUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_brainCloudSwiftUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		CFFC998E10C8AE1AD7FBC33C /* BrainCloudExampleTuning.c */ = {isa = PBXFileReference; includeInIndex = 1; name = BrainCloudExampleTuning.c; path = ../BrainCloudExampleTuning.c; sourceTree = "<group>"; };
 		F2C1C8B83E7B2368FBAAA723 /* Pods-brainCloudSwiftUI.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-brainCloudSwiftUI.release.xcconfig"; path = "Target Support Files/Pods-brainCloudSwiftUI/Pods-brainCloudSwiftUI.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -53,6 +55,7 @@
 				80C4E76126D87A54000E0B71 /* Products */,
 				C1B5EE37E7731D6007ADC31C /* Pods */,
 				5BD34D172BE09961758B893D /* Frameworks */,
+				CFFC998E10C8AE1AD7FBC33C /* BrainCloudExampleTuning.c */,
 			);
 			sourceTree = "<group>";
 		};
@@ -113,6 +116,7 @@
 				80C4E75D26D87A54000E0B71 /* Frameworks */,
 				80C4E75E26D87A54000E0B71 /* Resources */,
 				FB008D5A31BAC6A1D1DBE200 /* [CP] Embed Pods Frameworks */,
+				2464431975BE2B3AD3FE7634 /* Bundle brainCloud Configuration */,
 			);
 			buildRules = (
 			);
@@ -190,6 +194,25 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		2464431975BE2B3AD3FE7634 /* Bundle brainCloud Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle brainCloud Configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nconfig=\"$SRCROOT/braincloud.cfg\"\ntuning=\"$SRCROOT/braincloud_tuning.c\"\ndestination=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/braincloud.cfg\"\nif [ -f \"$config\" ] && [ -f \"$tuning\" ]; then\n  install -m 644 \"$config\" \"$destination\"\nelif [ -e \"$config\" ] || [ -e \"$tuning\" ]; then\n  echo \"error: brainCloud setup must generate braincloud.cfg and braincloud_tuning.c together.\"\n  exit 1\nelse\n  rm -f \"$destination\"\nfi\n";
+		};
 		FB008D5A31BAC6A1D1DBE200 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -216,6 +239,7 @@
 			files = (
 				80C4E76626D87A54000E0B71 /* ContentView.swift in Sources */,
 				80C4E76426D87A54000E0B71 /* brainCloudSwiftUIApp.swift in Sources */,
+				834604C87E0024ECC2932F1C /* BrainCloudExampleTuning.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,7 +297,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -328,7 +352,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.5;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -352,7 +376,7 @@
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = brainCloudSwiftUI/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = brainCloudSwiftUI;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -382,7 +406,7 @@
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = brainCloudSwiftUI/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = brainCloudSwiftUI;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
