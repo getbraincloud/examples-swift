@@ -28,7 +28,7 @@ class LoginScene: UIViewController {
         }
         AppDelegate.forgetUser = bForgetUser.isOn;
         
-        gamelabel?.text = "brainCloud 5.6.0 ⚡️ Basic Example " + (AppDelegate.appVersion) + " (" + (AppDelegate.appId) + ")";
+        gamelabel?.text = "Basic Example \(AppDelegate.appVersion)"
     }
     
     @IBOutlet weak var loginView: UIStackView!
