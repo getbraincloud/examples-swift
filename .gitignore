@@ -10,3 +10,6 @@ Build/
 **/artifacts/
 
 Package.resolved
+
+/Basic Example/braincloud.cfg
+/Basic Example/braincloud_tuning.c
