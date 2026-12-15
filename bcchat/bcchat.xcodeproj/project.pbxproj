@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1149A0B055DFE5553221137F /* BrainCloudExampleTuning.c in Sources */ = {isa = PBXBuildFile; fileRef = 1310AE651266AAAC9E208A1A /* BrainCloudExampleTuning.c */; settings = {COMPILER_FLAGS = "-I\"$(SRCROOT)\""; }; };
 		808EAE922A32BE6100DB3D66 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 808EAE912A32BE6100DB3D66 /* AppDelegate.swift */; };
 		808EAE942A32BE6100DB3D66 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 808EAE932A32BE6100DB3D66 /* SceneDelegate.swift */; };
 		808EAE992A32BE6100DB3D66 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 808EAE972A32BE6100DB3D66 /* Main.storyboard */; };
@@ -29,6 +30,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		1310AE651266AAAC9E208A1A /* BrainCloudExampleTuning.c */ = {isa = PBXFileReference; includeInIndex = 1; name = BrainCloudExampleTuning.c; path = ../BrainCloudExampleTuning.c; sourceTree = "<group>"; };
 		186CBD801322B274ABCE5758 /* Pods_bcchat.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_bcchat.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		29AC84793CF6B557DE3BE856 /* Pods-bcchat.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bcchat.release.xcconfig"; path = "Target Support Files/Pods-bcchat/Pods-bcchat.release.xcconfig"; sourceTree = "<group>"; };
 		6538152A630103057FF72EFE /* Pods-bcchat.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-bcchat.debug.xcconfig"; path = "Target Support Files/Pods-bcchat/Pods-bcchat.debug.xcconfig"; sourceTree = "<group>"; };
@@ -76,6 +78,7 @@
 				808EAE8F2A32BE6100DB3D66 /* Products */,
 				808EAEC02A38C6AF00DB3D66 /* Frameworks */,
 				EF0D7EFFBDC2174F839018D8 /* Pods */,
+				1310AE651266AAAC9E208A1A /* BrainCloudExampleTuning.c */,
 			);
 			sourceTree = "<group>";
 		};
@@ -174,6 +177,7 @@
 				808EAE8B2A32BE6100DB3D66 /* Frameworks */,
 				808EAE8C2A32BE6100DB3D66 /* Resources */,
 				014F74A865BA9446D94638FB /* [CP] Embed Pods Frameworks */,
+				4BD273DA136EF45AD9BC9656 /* Bundle brainCloud Configuration */,
 			);
 			buildRules = (
 			);
@@ -278,6 +282,25 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		4BD273DA136EF45AD9BC9656 /* Bundle brainCloud Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle brainCloud Configuration";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\nconfig=\"$SRCROOT/braincloud.cfg\"\ntuning=\"$SRCROOT/braincloud_tuning.c\"\ndestination=\"$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/braincloud.cfg\"\nif [ -f \"$config\" ] && [ -f \"$tuning\" ]; then\n  install -m 644 \"$config\" \"$destination\"\nelif [ -e \"$config\" ] || [ -e \"$tuning\" ]; then\n  echo \"error: brainCloud setup must generate braincloud.cfg and braincloud_tuning.c together.\"\n  exit 1\nelse\n  rm -f \"$destination\"\nfi\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -297,6 +320,7 @@
 				808EAEAE2A33442C00DB3D66 /* LoginViewController.swift in Sources */,
 				808EAEBC2A37F28C00DB3D66 /* Channel.swift in Sources */,
 				808EAE942A32BE6100DB3D66 /* SceneDelegate.swift in Sources */,
+				1149A0B055DFE5553221137F /* BrainCloudExampleTuning.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

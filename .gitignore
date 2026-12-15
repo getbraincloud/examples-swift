@@ -11,5 +11,7 @@ Build/
 
 Package.resolved
 
+/bcchat/braincloud.cfg
+/bcchat/braincloud_tuning.c
 /Basic Example/braincloud.cfg
 /Basic Example/braincloud_tuning.c
