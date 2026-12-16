@@ -11,6 +11,7 @@ import BrainCloud
 struct ContentView: View {
     @State var serviceOperationName = ""
     @State var jsonDataReturn = ""
+    @State private var isInitialized = false
     @EnvironmentObject var settings: GameSettings
     
     var body: some View {
@@ -21,16 +22,14 @@ struct ContentView: View {
             Text("SwiftUI App Version " + ((Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String)!))
             Spacer()
             Button("1 Initialize") {
-                settings._bcWrapper?.initialize(Bundle.main.infoDictionary?["BCServerUrl"] as? String,
-                               secretKey: Bundle.main.infoDictionary?["BCSecretKey"] as? String,
-                               appId: Bundle.main.infoDictionary?["BCAppId"] as? String,
-                               appVersion: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String,
-                               companyName: "brainCloud",
-                               appName: "TestJ")
-                settings._bcWrapper?.getBCClient().enableLogging(true)
-
                 serviceOperationName = "INITIALIZE"
-                jsonDataReturn = "App ID: " + (Bundle.main.infoDictionary?["BCAppId"] as! String)
+                isInitialized = settings._bcWrapper?.initialize() == true
+                if isInitialized {
+                    settings._bcWrapper?.getBCClient().enableLogging(true)
+                    jsonDataReturn = "brainCloud initialized."
+                } else {
+                    jsonDataReturn = "Check braincloud.cfg and the compiled tuning."
+                }
             }
             .frame(maxWidth: .infinity)
             .padding()
@@ -41,6 +40,7 @@ struct ContentView: View {
             Button("2 AuthenticateAnonymous"){
                 settings._bcWrapper?.authenticateAnonymous(onServiceCallback, errorCompletionBlock: onServiceCallbackFailed, cbObject: nil, forceCreate: true)
             }
+            .disabled(!isInitialized)
             .frame(maxWidth: .infinity)
             .padding()
             .background(Color.accentColor)
@@ -50,6 +50,7 @@ struct ContentView: View {
             Button("3 Logout"){
                 settings._bcWrapper?.logout(true, withCompletionBlock: onServiceCallback, errorCompletionBlock: onServiceCallbackFailed, cbObject: nil)
             }
+            .disabled(!isInitialized)
             .frame(maxWidth: .infinity)
             .padding()
             .background(Color.accentColor)
